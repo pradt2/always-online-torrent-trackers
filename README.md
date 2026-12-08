@@ -3,14 +3,13 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/pradt2/always-online-torrent-trackers?style=for-the-badge)
 ![GitHub](https://img.shields.io/github/license/pradt2/always-online-torrent-trackers?style=for-the-badge)
 
-Have you ever thought: *Gosh, why isn't there a regularly updated, comprehensive list of publicly available STUN servers*?
-
-**Well, this is it. A list of online STUN servers, refreshed hourly.**
+A regularly checked list of public UDP BitTorrent trackers.
 
 ## How to use
-Hardcode this link [valid_hosts.txt](https://raw.githubusercontent.com/pradt2/always-online-stun/master/valid_hosts.txt) into your application, and use it anytime you need a fresh list of online STUN servers.
 
-Or, if you don't want to rely on DNS resolution, use [valid_ipv4s.txt](https://raw.githubusercontent.com/pradt2/always-online-stun/master/valid_ipv4s.txt) for IPv4, and [valid_ipv6s.txt](https://raw.githubusercontent.com/pradt2/always-online-stun/master/valid_ipv6s.txt) for IPv6 addresses.
+- [udp_hosts.txt](https://raw.githubusercontent.com/pradt2/always-online-torrent-trackers/master/udp_hosts.txt): tracker URLs.
+- [udp_ipv4s.txt](https://raw.githubusercontent.com/pradt2/always-online-torrent-trackers/master/udp_ipv4s.txt): IPv4 endpoints as `address:port`.
+- [udp_ipv6s.txt](https://raw.githubusercontent.com/pradt2/always-online-torrent-trackers/master/udp_ipv6s.txt): IPv6 endpoints as `[address]:port`.
 
 ## FAQ
 
@@ -22,19 +21,10 @@ Here the situation is different. Since I recommend that users hard-code the link
 Feel free to open an issue and let's discuss your specific needs.
 
 ### How often are the lists refreshed?
-Hourly, you can see the timestamp of the last check in the commit message.
+Checks are scheduled hourly. See the latest commit to a list for when it was last published.
 
-### What RFC spec do the servers conform to? 
-As long as the server correctly responds to an RFC5389 `BINDING` request, it is judged as healthy. 
-This is enough to establish the NAT mapping of a given socket. 
-
-_Noteworthy_: the server does not need to respond with an alternate IP address to be judged as healthy.
-This can be a problem if you need a server with full RFC5389/5780 NAT testing (endpoint mapping and filtering modes) capability.
-
-If you need a list of servers that support RFC5389/5780 NAT testing, open an issue.
-
-### What IP versions and transport protocols are tested?
-IP versions 4 and 6. UDP only. If you need a list of TCP servers, open an issue.
+### How are trackers checked?
+The checker uses the UDP BitTorrent tracker protocol to connect and send an announce. It checks IPv4 and IPv6 endpoints, not HTTP or HTTPS trackers.
 
 ### I noticed that the lists are shuffled on each check. Why?
 Lazy/inconsiderate devs will tend to just grab the top-most link from the list (and TBF, can we blame them?).
